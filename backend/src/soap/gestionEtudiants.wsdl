@@ -1,0 +1,824 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions name="GestionEtudiantsService"
+  targetNamespace="urn:gestion-etudiants:soa:v1"
+  xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/"
+  xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/"
+  xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+  xmlns:tns="urn:gestion-etudiants:soa:v1">
+  <wsdl:types>
+    <xsd:schema targetNamespace="urn:gestion-etudiants:soa:v1" elementFormDefault="qualified">
+      <xsd:simpleType name="NoteValueType">
+        <xsd:restriction base="xsd:decimal">
+        <xsd:minInclusive value="0"/>
+        <xsd:maxInclusive value="20"/>
+        <xsd:fractionDigits value="2"/>
+        </xsd:restriction>
+      </xsd:simpleType>
+      <xsd:simpleType name="TypeNoteType">
+        <xsd:restriction base="xsd:string">
+        <xsd:enumeration value="DS"/>
+        <xsd:enumeration value="EXAMEN"/>
+        <xsd:enumeration value="TP"/>
+        </xsd:restriction>
+      </xsd:simpleType>
+      <xsd:simpleType name="TypeContratType">
+        <xsd:restriction base="xsd:string">
+        <xsd:enumeration value="maitre_assistant"/>
+        <xsd:enumeration value="vacataire"/>
+        <xsd:enumeration value="contractuel"/>
+        </xsd:restriction>
+      </xsd:simpleType>
+      <xsd:simpleType name="RoleType">
+        <xsd:restriction base="xsd:string">
+        <xsd:enumeration value="admin"/>
+        <xsd:enumeration value="enseignant"/>
+        <xsd:enumeration value="etudiant"/>
+        </xsd:restriction>
+      </xsd:simpleType>
+      <xsd:simpleType name="PositiveCoefficientType">
+        <xsd:restriction base="xsd:decimal">
+        <xsd:minExclusive value="0"/>
+        </xsd:restriction>
+      </xsd:simpleType>
+      <xsd:complexType name="PublicEmptyRequestType">
+        <xsd:sequence>
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="EmptyRequestType">
+        <xsd:sequence>
+          <xsd:element name="sessionToken" type="xsd:string"/>
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="SessionRequestType">
+        <xsd:sequence>
+          <xsd:element name="sessionToken" type="xsd:string"/>
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="InscriptionEtudiantRequestType">
+        <xsd:sequence>
+          <xsd:element name="nom" type="xsd:string"/>
+          <xsd:element name="prenom" type="xsd:string"/>
+          <xsd:element name="classe" type="xsd:string"/>
+          <xsd:element name="email" type="xsd:string"/>
+          <xsd:element name="filiere" type="xsd:string"/>
+          <xsd:element name="motDePasse" type="xsd:string"/>
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="NomFiliereRequestType">
+        <xsd:sequence>
+          <xsd:element name="sessionToken" type="xsd:string"/>
+          <xsd:element name="nom" type="xsd:string"/>
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="IdEtudiantRequestType">
+        <xsd:sequence>
+          <xsd:element name="sessionToken" type="xsd:string"/>
+          <xsd:element name="idEtudiant" type="xsd:positiveInteger"/>
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="IdEnseignantRequestType">
+        <xsd:sequence>
+          <xsd:element name="sessionToken" type="xsd:string"/>
+          <xsd:element name="idEnseignant" type="xsd:positiveInteger"/>
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="IdMatiereRequestType">
+        <xsd:sequence>
+          <xsd:element name="sessionToken" type="xsd:string"/>
+          <xsd:element name="idMatiere" type="xsd:positiveInteger"/>
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="IdNoteRequestType">
+        <xsd:sequence>
+          <xsd:element name="sessionToken" type="xsd:string"/>
+          <xsd:element name="idNote" type="xsd:positiveInteger"/>
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="ConnexionRequestType">
+        <xsd:sequence>
+          <xsd:element name="role" type="tns:RoleType"/>
+          <xsd:element name="email" type="xsd:string"/>
+          <xsd:element name="password" type="xsd:string"/>
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="ConnexionResponseType">
+        <xsd:sequence>
+          <xsd:element name="sessionToken" type="xsd:string"/>
+          <xsd:element name="utilisateur" type="tns:UtilisateurType"/>
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="UtilisateurType">
+        <xsd:sequence>
+          <xsd:element name="id" type="xsd:int"/>
+          <xsd:element name="name" type="xsd:string"/>
+          <xsd:element name="email" type="xsd:string"/>
+          <xsd:element name="role" type="tns:RoleType"/>
+          <xsd:element name="idEnseignant" type="xsd:int" minOccurs="0"/>
+          <xsd:element name="idEtudiant" type="xsd:int" minOccurs="0"/>
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="NouvelEtudiantRequestType">
+        <xsd:sequence>
+          <xsd:element name="sessionToken" type="xsd:string"/>
+          <xsd:element name="nom" type="xsd:string"/>
+          <xsd:element name="prenom" type="xsd:string"/>
+          <xsd:element name="classe" type="xsd:string"/>
+          <xsd:element name="email" type="xsd:string"/>
+          <xsd:element name="filiere" type="xsd:string" minOccurs="0"/>
+          <xsd:element name="motDePasse" type="xsd:string" minOccurs="0"/>
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="ModifierEtudiantRequestType">
+        <xsd:sequence>
+          <xsd:element name="sessionToken" type="xsd:string"/>
+          <xsd:element name="idEtudiant" type="xsd:positiveInteger"/>
+          <xsd:element name="nom" type="xsd:string"/>
+          <xsd:element name="prenom" type="xsd:string"/>
+          <xsd:element name="classe" type="xsd:string"/>
+          <xsd:element name="email" type="xsd:string"/>
+          <xsd:element name="filiere" type="xsd:string" minOccurs="0"/>
+          <xsd:element name="motDePasse" type="xsd:string" minOccurs="0"/>
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="NouvelEnseignantRequestType">
+        <xsd:sequence>
+          <xsd:element name="sessionToken" type="xsd:string"/>
+          <xsd:element name="nom" type="xsd:string"/>
+          <xsd:element name="prenom" type="xsd:string"/>
+          <xsd:element name="email" type="xsd:string"/>
+          <xsd:element name="typeContrat" type="tns:TypeContratType" minOccurs="0"/>
+          <xsd:element name="motDePasse" type="xsd:string" minOccurs="0"/>
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="ModifierEnseignantRequestType">
+        <xsd:sequence>
+          <xsd:element name="sessionToken" type="xsd:string"/>
+          <xsd:element name="idEnseignant" type="xsd:positiveInteger"/>
+          <xsd:element name="nom" type="xsd:string"/>
+          <xsd:element name="prenom" type="xsd:string"/>
+          <xsd:element name="email" type="xsd:string"/>
+          <xsd:element name="typeContrat" type="tns:TypeContratType" minOccurs="0"/>
+          <xsd:element name="motDePasse" type="xsd:string" minOccurs="0"/>
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="NouvelleMatiereRequestType">
+        <xsd:sequence>
+          <xsd:element name="sessionToken" type="xsd:string"/>
+          <xsd:element name="intitule" type="xsd:string"/>
+          <xsd:element name="coefficient" type="tns:PositiveCoefficientType"/>
+          <xsd:element name="idEnseignant" type="xsd:positiveInteger"/>
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="ModifierMatiereRequestType">
+        <xsd:sequence>
+          <xsd:element name="sessionToken" type="xsd:string"/>
+          <xsd:element name="idMatiere" type="xsd:positiveInteger"/>
+          <xsd:element name="intitule" type="xsd:string"/>
+          <xsd:element name="coefficient" type="tns:PositiveCoefficientType"/>
+          <xsd:element name="idEnseignant" type="xsd:positiveInteger"/>
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="NouvelleNoteRequestType">
+        <xsd:sequence>
+          <xsd:element name="sessionToken" type="xsd:string"/>
+          <xsd:element name="idEtudiant" type="xsd:positiveInteger"/>
+          <xsd:element name="idMatiere" type="xsd:positiveInteger"/>
+          <xsd:element name="valeur" type="tns:NoteValueType"/>
+          <xsd:element name="type" type="tns:TypeNoteType"/>
+          <xsd:element name="filiere" type="xsd:string" minOccurs="0"/>
+          <xsd:element name="classe" type="xsd:string" minOccurs="0"/>
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="ModifierNoteRequestType">
+        <xsd:sequence>
+          <xsd:element name="sessionToken" type="xsd:string"/>
+          <xsd:element name="idNote" type="xsd:positiveInteger"/>
+          <xsd:element name="valeur" type="tns:NoteValueType" minOccurs="0"/>
+          <xsd:element name="type" type="tns:TypeNoteType" minOccurs="0"/>
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="EtudiantType">
+        <xsd:sequence>
+          <xsd:element name="idEtudiant" type="xsd:int"/>
+          <xsd:element name="nom" type="xsd:string"/>
+          <xsd:element name="prenom" type="xsd:string"/>
+          <xsd:element name="classe" type="xsd:string"/>
+          <xsd:element name="email" type="xsd:string"/>
+          <xsd:element name="filiere" type="xsd:string" minOccurs="0"/>
+          <xsd:element name="nomComplet" type="xsd:string"/>
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="FiliereType">
+        <xsd:sequence>
+          <xsd:element name="nom" type="xsd:string"/>
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="EnseignantResumeType">
+        <xsd:sequence>
+          <xsd:element name="idEnseignant" type="xsd:int"/>
+          <xsd:element name="nomComplet" type="xsd:string"/>
+          <xsd:element name="email" type="xsd:string"/>
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="EnseignantType">
+        <xsd:sequence>
+          <xsd:element name="idEnseignant" type="xsd:int"/>
+          <xsd:element name="nom" type="xsd:string"/>
+          <xsd:element name="prenom" type="xsd:string"/>
+          <xsd:element name="email" type="xsd:string"/>
+          <xsd:element name="typeContrat" type="tns:TypeContratType" minOccurs="0"/>
+          <xsd:element name="nomComplet" type="xsd:string"/>
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="MatiereResumeType">
+        <xsd:sequence>
+          <xsd:element name="idMatiere" type="xsd:int"/>
+          <xsd:element name="intitule" type="xsd:string"/>
+          <xsd:element name="coefficient" type="xsd:decimal"/>
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="MatiereType">
+        <xsd:sequence>
+          <xsd:element name="idMatiere" type="xsd:int"/>
+          <xsd:element name="intitule" type="xsd:string"/>
+          <xsd:element name="coefficient" type="xsd:decimal"/>
+          <xsd:element name="idEnseignant" type="xsd:int"/>
+          <xsd:element name="enseignant" type="tns:EnseignantResumeType"/>
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="NoteType">
+        <xsd:sequence>
+          <xsd:element name="idNote" type="xsd:int"/>
+          <xsd:element name="idEtudiant" type="xsd:int"/>
+          <xsd:element name="idMatiere" type="xsd:int"/>
+          <xsd:element name="valeur" type="tns:NoteValueType"/>
+          <xsd:element name="type" type="tns:TypeNoteType"/>
+          <xsd:element name="matiere" type="tns:MatiereResumeType" minOccurs="0"/>
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="MoyenneMatiereType">
+        <xsd:sequence>
+          <xsd:element name="idMatiere" type="xsd:int"/>
+          <xsd:element name="intitule" type="xsd:string"/>
+          <xsd:element name="coefficient" type="xsd:decimal"/>
+          <xsd:element name="moyenne" type="xsd:decimal"/>
+          <xsd:element name="nbNotes" type="xsd:int"/>
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="MoyenneEtudiantType">
+        <xsd:sequence>
+          <xsd:element name="idEtudiant" type="xsd:int"/>
+          <xsd:element name="nom" type="xsd:string" minOccurs="0"/>
+          <xsd:element name="prenom" type="xsd:string" minOccurs="0"/>
+          <xsd:element name="classe" type="xsd:string" minOccurs="0"/>
+          <xsd:element name="filiere" type="xsd:string" minOccurs="0"/>
+          <xsd:element name="nomComplet" type="xsd:string"/>
+          <xsd:element name="moyenneGenerale" type="xsd:decimal" minOccurs="0"/>
+          <xsd:element name="mention" type="xsd:string" minOccurs="0"/>
+          <xsd:element name="statut" type="xsd:string" minOccurs="0"/>
+          <xsd:element name="detailParMatiere" type="tns:MoyenneMatiereType" minOccurs="0" maxOccurs="unbounded"/>
+          <xsd:element name="message" type="xsd:string" minOccurs="0"/>
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="OperationResultType">
+        <xsd:sequence>
+          <xsd:element name="success" type="xsd:boolean"/>
+          <xsd:element name="message" type="xsd:string"/>
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="EtudiantsListType">
+        <xsd:sequence>
+          <xsd:element name="etudiant" type="tns:EtudiantType" minOccurs="0" maxOccurs="unbounded"/>
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="FilieresListType">
+        <xsd:sequence>
+          <xsd:element name="filiere" type="tns:FiliereType" minOccurs="0" maxOccurs="unbounded"/>
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="EnseignantsListType">
+        <xsd:sequence>
+          <xsd:element name="enseignant" type="tns:EnseignantType" minOccurs="0" maxOccurs="unbounded"/>
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="MatieresListType">
+        <xsd:sequence>
+          <xsd:element name="matiere" type="tns:MatiereType" minOccurs="0" maxOccurs="unbounded"/>
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="NotesListType">
+        <xsd:sequence>
+          <xsd:element name="note" type="tns:NoteType" minOccurs="0" maxOccurs="unbounded"/>
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="MoyennesListType">
+        <xsd:sequence>
+          <xsd:element name="moyenne" type="tns:MoyenneEtudiantType" minOccurs="0" maxOccurs="unbounded"/>
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:element name="SeConnecterRequest" type="tns:ConnexionRequestType"/>
+      <xsd:element name="SeConnecterResponse" type="tns:ConnexionResponseType"/>
+      <xsd:element name="SeDeconnecterRequest" type="tns:SessionRequestType"/>
+      <xsd:element name="SeDeconnecterResponse" type="tns:OperationResultType"/>
+      <xsd:element name="InscrireEtudiantRequest" type="tns:InscriptionEtudiantRequestType"/>
+      <xsd:element name="InscrireEtudiantResponse" type="tns:EtudiantType"/>
+      <xsd:element name="ListerFilieresRequest" type="tns:PublicEmptyRequestType"/>
+      <xsd:element name="ListerFilieresResponse" type="tns:FilieresListType"/>
+      <xsd:element name="AjouterFiliereRequest" type="tns:NomFiliereRequestType"/>
+      <xsd:element name="AjouterFiliereResponse" type="tns:FiliereType"/>
+      <xsd:element name="SupprimerFiliereRequest" type="tns:NomFiliereRequestType"/>
+      <xsd:element name="SupprimerFiliereResponse" type="tns:OperationResultType"/>
+      <xsd:element name="ListerEtudiantsRequest" type="tns:EmptyRequestType"/>
+      <xsd:element name="ListerEtudiantsResponse" type="tns:EtudiantsListType"/>
+      <xsd:element name="RechercherEtudiantRequest" type="tns:IdEtudiantRequestType"/>
+      <xsd:element name="RechercherEtudiantResponse" type="tns:EtudiantType"/>
+      <xsd:element name="AjouterEtudiantRequest" type="tns:NouvelEtudiantRequestType"/>
+      <xsd:element name="AjouterEtudiantResponse" type="tns:EtudiantType"/>
+      <xsd:element name="ModifierEtudiantRequest" type="tns:ModifierEtudiantRequestType"/>
+      <xsd:element name="ModifierEtudiantResponse" type="tns:EtudiantType"/>
+      <xsd:element name="SupprimerEtudiantRequest" type="tns:IdEtudiantRequestType"/>
+      <xsd:element name="SupprimerEtudiantResponse" type="tns:OperationResultType"/>
+      <xsd:element name="ListerEnseignantsRequest" type="tns:EmptyRequestType"/>
+      <xsd:element name="ListerEnseignantsResponse" type="tns:EnseignantsListType"/>
+      <xsd:element name="RechercherEnseignantRequest" type="tns:IdEnseignantRequestType"/>
+      <xsd:element name="RechercherEnseignantResponse" type="tns:EnseignantType"/>
+      <xsd:element name="AjouterEnseignantRequest" type="tns:NouvelEnseignantRequestType"/>
+      <xsd:element name="AjouterEnseignantResponse" type="tns:EnseignantType"/>
+      <xsd:element name="ModifierEnseignantRequest" type="tns:ModifierEnseignantRequestType"/>
+      <xsd:element name="ModifierEnseignantResponse" type="tns:EnseignantType"/>
+      <xsd:element name="SupprimerEnseignantRequest" type="tns:IdEnseignantRequestType"/>
+      <xsd:element name="SupprimerEnseignantResponse" type="tns:OperationResultType"/>
+      <xsd:element name="ListerMatieresRequest" type="tns:EmptyRequestType"/>
+      <xsd:element name="ListerMatieresResponse" type="tns:MatieresListType"/>
+      <xsd:element name="RechercherMatiereRequest" type="tns:IdMatiereRequestType"/>
+      <xsd:element name="RechercherMatiereResponse" type="tns:MatiereType"/>
+      <xsd:element name="AjouterMatiereRequest" type="tns:NouvelleMatiereRequestType"/>
+      <xsd:element name="AjouterMatiereResponse" type="tns:MatiereType"/>
+      <xsd:element name="ModifierMatiereRequest" type="tns:ModifierMatiereRequestType"/>
+      <xsd:element name="ModifierMatiereResponse" type="tns:MatiereType"/>
+      <xsd:element name="SupprimerMatiereRequest" type="tns:IdMatiereRequestType"/>
+      <xsd:element name="SupprimerMatiereResponse" type="tns:OperationResultType"/>
+      <xsd:element name="ListerNotesEtudiantRequest" type="tns:IdEtudiantRequestType"/>
+      <xsd:element name="ListerNotesEtudiantResponse" type="tns:NotesListType"/>
+      <xsd:element name="AjouterNoteRequest" type="tns:NouvelleNoteRequestType"/>
+      <xsd:element name="AjouterNoteResponse" type="tns:NoteType"/>
+      <xsd:element name="ModifierNoteRequest" type="tns:ModifierNoteRequestType"/>
+      <xsd:element name="ModifierNoteResponse" type="tns:NoteType"/>
+      <xsd:element name="SupprimerNoteRequest" type="tns:IdNoteRequestType"/>
+      <xsd:element name="SupprimerNoteResponse" type="tns:OperationResultType"/>
+      <xsd:element name="ListerNotesEnseignantRequest" type="tns:SessionRequestType"/>
+      <xsd:element name="ListerNotesEnseignantResponse" type="tns:NotesListType"/>
+      <xsd:element name="ListerToutesNotesRequest" type="tns:SessionRequestType"/>
+      <xsd:element name="ListerToutesNotesResponse" type="tns:NotesListType"/>
+      <xsd:element name="ObtenirMoyenneEtudiantRequest" type="tns:IdEtudiantRequestType"/>
+      <xsd:element name="ObtenirMoyenneEtudiantResponse" type="tns:MoyenneEtudiantType"/>
+      <xsd:element name="ListerMoyennesGeneralesRequest" type="tns:SessionRequestType"/>
+      <xsd:element name="ListerMoyennesGeneralesResponse" type="tns:MoyennesListType"/>
+    </xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="SeConnecterInput">
+    <wsdl:part name="parameters" element="tns:SeConnecterRequest"/>
+  </wsdl:message>
+  <wsdl:message name="SeConnecterOutput">
+    <wsdl:part name="parameters" element="tns:SeConnecterResponse"/>
+  </wsdl:message>
+  <wsdl:message name="SeDeconnecterInput">
+    <wsdl:part name="parameters" element="tns:SeDeconnecterRequest"/>
+  </wsdl:message>
+  <wsdl:message name="SeDeconnecterOutput">
+    <wsdl:part name="parameters" element="tns:SeDeconnecterResponse"/>
+  </wsdl:message>
+  <wsdl:message name="InscrireEtudiantInput">
+    <wsdl:part name="parameters" element="tns:InscrireEtudiantRequest"/>
+  </wsdl:message>
+  <wsdl:message name="InscrireEtudiantOutput">
+    <wsdl:part name="parameters" element="tns:InscrireEtudiantResponse"/>
+  </wsdl:message>
+  <wsdl:message name="ListerFilieresInput">
+    <wsdl:part name="parameters" element="tns:ListerFilieresRequest"/>
+  </wsdl:message>
+  <wsdl:message name="ListerFilieresOutput">
+    <wsdl:part name="parameters" element="tns:ListerFilieresResponse"/>
+  </wsdl:message>
+  <wsdl:message name="AjouterFiliereInput">
+    <wsdl:part name="parameters" element="tns:AjouterFiliereRequest"/>
+  </wsdl:message>
+  <wsdl:message name="AjouterFiliereOutput">
+    <wsdl:part name="parameters" element="tns:AjouterFiliereResponse"/>
+  </wsdl:message>
+  <wsdl:message name="SupprimerFiliereInput">
+    <wsdl:part name="parameters" element="tns:SupprimerFiliereRequest"/>
+  </wsdl:message>
+  <wsdl:message name="SupprimerFiliereOutput">
+    <wsdl:part name="parameters" element="tns:SupprimerFiliereResponse"/>
+  </wsdl:message>
+  <wsdl:message name="ListerEtudiantsInput">
+    <wsdl:part name="parameters" element="tns:ListerEtudiantsRequest"/>
+  </wsdl:message>
+  <wsdl:message name="ListerEtudiantsOutput">
+    <wsdl:part name="parameters" element="tns:ListerEtudiantsResponse"/>
+  </wsdl:message>
+  <wsdl:message name="RechercherEtudiantInput">
+    <wsdl:part name="parameters" element="tns:RechercherEtudiantRequest"/>
+  </wsdl:message>
+  <wsdl:message name="RechercherEtudiantOutput">
+    <wsdl:part name="parameters" element="tns:RechercherEtudiantResponse"/>
+  </wsdl:message>
+  <wsdl:message name="AjouterEtudiantInput">
+    <wsdl:part name="parameters" element="tns:AjouterEtudiantRequest"/>
+  </wsdl:message>
+  <wsdl:message name="AjouterEtudiantOutput">
+    <wsdl:part name="parameters" element="tns:AjouterEtudiantResponse"/>
+  </wsdl:message>
+  <wsdl:message name="ModifierEtudiantInput">
+    <wsdl:part name="parameters" element="tns:ModifierEtudiantRequest"/>
+  </wsdl:message>
+  <wsdl:message name="ModifierEtudiantOutput">
+    <wsdl:part name="parameters" element="tns:ModifierEtudiantResponse"/>
+  </wsdl:message>
+  <wsdl:message name="SupprimerEtudiantInput">
+    <wsdl:part name="parameters" element="tns:SupprimerEtudiantRequest"/>
+  </wsdl:message>
+  <wsdl:message name="SupprimerEtudiantOutput">
+    <wsdl:part name="parameters" element="tns:SupprimerEtudiantResponse"/>
+  </wsdl:message>
+  <wsdl:message name="ListerEnseignantsInput">
+    <wsdl:part name="parameters" element="tns:ListerEnseignantsRequest"/>
+  </wsdl:message>
+  <wsdl:message name="ListerEnseignantsOutput">
+    <wsdl:part name="parameters" element="tns:ListerEnseignantsResponse"/>
+  </wsdl:message>
+  <wsdl:message name="RechercherEnseignantInput">
+    <wsdl:part name="parameters" element="tns:RechercherEnseignantRequest"/>
+  </wsdl:message>
+  <wsdl:message name="RechercherEnseignantOutput">
+    <wsdl:part name="parameters" element="tns:RechercherEnseignantResponse"/>
+  </wsdl:message>
+  <wsdl:message name="AjouterEnseignantInput">
+    <wsdl:part name="parameters" element="tns:AjouterEnseignantRequest"/>
+  </wsdl:message>
+  <wsdl:message name="AjouterEnseignantOutput">
+    <wsdl:part name="parameters" element="tns:AjouterEnseignantResponse"/>
+  </wsdl:message>
+  <wsdl:message name="ModifierEnseignantInput">
+    <wsdl:part name="parameters" element="tns:ModifierEnseignantRequest"/>
+  </wsdl:message>
+  <wsdl:message name="ModifierEnseignantOutput">
+    <wsdl:part name="parameters" element="tns:ModifierEnseignantResponse"/>
+  </wsdl:message>
+  <wsdl:message name="SupprimerEnseignantInput">
+    <wsdl:part name="parameters" element="tns:SupprimerEnseignantRequest"/>
+  </wsdl:message>
+  <wsdl:message name="SupprimerEnseignantOutput">
+    <wsdl:part name="parameters" element="tns:SupprimerEnseignantResponse"/>
+  </wsdl:message>
+  <wsdl:message name="ListerMatieresInput">
+    <wsdl:part name="parameters" element="tns:ListerMatieresRequest"/>
+  </wsdl:message>
+  <wsdl:message name="ListerMatieresOutput">
+    <wsdl:part name="parameters" element="tns:ListerMatieresResponse"/>
+  </wsdl:message>
+  <wsdl:message name="RechercherMatiereInput">
+    <wsdl:part name="parameters" element="tns:RechercherMatiereRequest"/>
+  </wsdl:message>
+  <wsdl:message name="RechercherMatiereOutput">
+    <wsdl:part name="parameters" element="tns:RechercherMatiereResponse"/>
+  </wsdl:message>
+  <wsdl:message name="AjouterMatiereInput">
+    <wsdl:part name="parameters" element="tns:AjouterMatiereRequest"/>
+  </wsdl:message>
+  <wsdl:message name="AjouterMatiereOutput">
+    <wsdl:part name="parameters" element="tns:AjouterMatiereResponse"/>
+  </wsdl:message>
+  <wsdl:message name="ModifierMatiereInput">
+    <wsdl:part name="parameters" element="tns:ModifierMatiereRequest"/>
+  </wsdl:message>
+  <wsdl:message name="ModifierMatiereOutput">
+    <wsdl:part name="parameters" element="tns:ModifierMatiereResponse"/>
+  </wsdl:message>
+  <wsdl:message name="SupprimerMatiereInput">
+    <wsdl:part name="parameters" element="tns:SupprimerMatiereRequest"/>
+  </wsdl:message>
+  <wsdl:message name="SupprimerMatiereOutput">
+    <wsdl:part name="parameters" element="tns:SupprimerMatiereResponse"/>
+  </wsdl:message>
+  <wsdl:message name="ListerNotesEtudiantInput">
+    <wsdl:part name="parameters" element="tns:ListerNotesEtudiantRequest"/>
+  </wsdl:message>
+  <wsdl:message name="ListerNotesEtudiantOutput">
+    <wsdl:part name="parameters" element="tns:ListerNotesEtudiantResponse"/>
+  </wsdl:message>
+  <wsdl:message name="AjouterNoteInput">
+    <wsdl:part name="parameters" element="tns:AjouterNoteRequest"/>
+  </wsdl:message>
+  <wsdl:message name="AjouterNoteOutput">
+    <wsdl:part name="parameters" element="tns:AjouterNoteResponse"/>
+  </wsdl:message>
+  <wsdl:message name="ModifierNoteInput">
+    <wsdl:part name="parameters" element="tns:ModifierNoteRequest"/>
+  </wsdl:message>
+  <wsdl:message name="ModifierNoteOutput">
+    <wsdl:part name="parameters" element="tns:ModifierNoteResponse"/>
+  </wsdl:message>
+  <wsdl:message name="SupprimerNoteInput">
+    <wsdl:part name="parameters" element="tns:SupprimerNoteRequest"/>
+  </wsdl:message>
+  <wsdl:message name="SupprimerNoteOutput">
+    <wsdl:part name="parameters" element="tns:SupprimerNoteResponse"/>
+  </wsdl:message>
+  <wsdl:message name="ListerNotesEnseignantInput">
+    <wsdl:part name="parameters" element="tns:ListerNotesEnseignantRequest"/>
+  </wsdl:message>
+  <wsdl:message name="ListerNotesEnseignantOutput">
+    <wsdl:part name="parameters" element="tns:ListerNotesEnseignantResponse"/>
+  </wsdl:message>
+  <wsdl:message name="ListerToutesNotesInput">
+    <wsdl:part name="parameters" element="tns:ListerToutesNotesRequest"/>
+  </wsdl:message>
+  <wsdl:message name="ListerToutesNotesOutput">
+    <wsdl:part name="parameters" element="tns:ListerToutesNotesResponse"/>
+  </wsdl:message>
+  <wsdl:message name="ObtenirMoyenneEtudiantInput">
+    <wsdl:part name="parameters" element="tns:ObtenirMoyenneEtudiantRequest"/>
+  </wsdl:message>
+  <wsdl:message name="ObtenirMoyenneEtudiantOutput">
+    <wsdl:part name="parameters" element="tns:ObtenirMoyenneEtudiantResponse"/>
+  </wsdl:message>
+  <wsdl:message name="ListerMoyennesGeneralesInput">
+    <wsdl:part name="parameters" element="tns:ListerMoyennesGeneralesRequest"/>
+  </wsdl:message>
+  <wsdl:message name="ListerMoyennesGeneralesOutput">
+    <wsdl:part name="parameters" element="tns:ListerMoyennesGeneralesResponse"/>
+  </wsdl:message>
+  <wsdl:portType name="GestionEtudiantsSoapPortType">
+    <wsdl:operation name="SeConnecter">
+      <wsdl:input message="tns:SeConnecterInput"/>
+      <wsdl:output message="tns:SeConnecterOutput"/>
+    </wsdl:operation>
+    <wsdl:operation name="SeDeconnecter">
+      <wsdl:input message="tns:SeDeconnecterInput"/>
+      <wsdl:output message="tns:SeDeconnecterOutput"/>
+    </wsdl:operation>
+    <wsdl:operation name="InscrireEtudiant">
+      <wsdl:input message="tns:InscrireEtudiantInput"/>
+      <wsdl:output message="tns:InscrireEtudiantOutput"/>
+    </wsdl:operation>
+    <wsdl:operation name="ListerFilieres">
+      <wsdl:input message="tns:ListerFilieresInput"/>
+      <wsdl:output message="tns:ListerFilieresOutput"/>
+    </wsdl:operation>
+    <wsdl:operation name="AjouterFiliere">
+      <wsdl:input message="tns:AjouterFiliereInput"/>
+      <wsdl:output message="tns:AjouterFiliereOutput"/>
+    </wsdl:operation>
+    <wsdl:operation name="SupprimerFiliere">
+      <wsdl:input message="tns:SupprimerFiliereInput"/>
+      <wsdl:output message="tns:SupprimerFiliereOutput"/>
+    </wsdl:operation>
+    <wsdl:operation name="ListerEtudiants">
+      <wsdl:input message="tns:ListerEtudiantsInput"/>
+      <wsdl:output message="tns:ListerEtudiantsOutput"/>
+    </wsdl:operation>
+    <wsdl:operation name="RechercherEtudiant">
+      <wsdl:input message="tns:RechercherEtudiantInput"/>
+      <wsdl:output message="tns:RechercherEtudiantOutput"/>
+    </wsdl:operation>
+    <wsdl:operation name="AjouterEtudiant">
+      <wsdl:input message="tns:AjouterEtudiantInput"/>
+      <wsdl:output message="tns:AjouterEtudiantOutput"/>
+    </wsdl:operation>
+    <wsdl:operation name="ModifierEtudiant">
+      <wsdl:input message="tns:ModifierEtudiantInput"/>
+      <wsdl:output message="tns:ModifierEtudiantOutput"/>
+    </wsdl:operation>
+    <wsdl:operation name="SupprimerEtudiant">
+      <wsdl:input message="tns:SupprimerEtudiantInput"/>
+      <wsdl:output message="tns:SupprimerEtudiantOutput"/>
+    </wsdl:operation>
+    <wsdl:operation name="ListerEnseignants">
+      <wsdl:input message="tns:ListerEnseignantsInput"/>
+      <wsdl:output message="tns:ListerEnseignantsOutput"/>
+    </wsdl:operation>
+    <wsdl:operation name="RechercherEnseignant">
+      <wsdl:input message="tns:RechercherEnseignantInput"/>
+      <wsdl:output message="tns:RechercherEnseignantOutput"/>
+    </wsdl:operation>
+    <wsdl:operation name="AjouterEnseignant">
+      <wsdl:input message="tns:AjouterEnseignantInput"/>
+      <wsdl:output message="tns:AjouterEnseignantOutput"/>
+    </wsdl:operation>
+    <wsdl:operation name="ModifierEnseignant">
+      <wsdl:input message="tns:ModifierEnseignantInput"/>
+      <wsdl:output message="tns:ModifierEnseignantOutput"/>
+    </wsdl:operation>
+    <wsdl:operation name="SupprimerEnseignant">
+      <wsdl:input message="tns:SupprimerEnseignantInput"/>
+      <wsdl:output message="tns:SupprimerEnseignantOutput"/>
+    </wsdl:operation>
+    <wsdl:operation name="ListerMatieres">
+      <wsdl:input message="tns:ListerMatieresInput"/>
+      <wsdl:output message="tns:ListerMatieresOutput"/>
+    </wsdl:operation>
+    <wsdl:operation name="RechercherMatiere">
+      <wsdl:input message="tns:RechercherMatiereInput"/>
+      <wsdl:output message="tns:RechercherMatiereOutput"/>
+    </wsdl:operation>
+    <wsdl:operation name="AjouterMatiere">
+      <wsdl:input message="tns:AjouterMatiereInput"/>
+      <wsdl:output message="tns:AjouterMatiereOutput"/>
+    </wsdl:operation>
+    <wsdl:operation name="ModifierMatiere">
+      <wsdl:input message="tns:ModifierMatiereInput"/>
+      <wsdl:output message="tns:ModifierMatiereOutput"/>
+    </wsdl:operation>
+    <wsdl:operation name="SupprimerMatiere">
+      <wsdl:input message="tns:SupprimerMatiereInput"/>
+      <wsdl:output message="tns:SupprimerMatiereOutput"/>
+    </wsdl:operation>
+    <wsdl:operation name="ListerNotesEtudiant">
+      <wsdl:input message="tns:ListerNotesEtudiantInput"/>
+      <wsdl:output message="tns:ListerNotesEtudiantOutput"/>
+    </wsdl:operation>
+    <wsdl:operation name="AjouterNote">
+      <wsdl:input message="tns:AjouterNoteInput"/>
+      <wsdl:output message="tns:AjouterNoteOutput"/>
+    </wsdl:operation>
+    <wsdl:operation name="ModifierNote">
+      <wsdl:input message="tns:ModifierNoteInput"/>
+      <wsdl:output message="tns:ModifierNoteOutput"/>
+    </wsdl:operation>
+    <wsdl:operation name="SupprimerNote">
+      <wsdl:input message="tns:SupprimerNoteInput"/>
+      <wsdl:output message="tns:SupprimerNoteOutput"/>
+    </wsdl:operation>
+    <wsdl:operation name="ListerNotesEnseignant">
+      <wsdl:input message="tns:ListerNotesEnseignantInput"/>
+      <wsdl:output message="tns:ListerNotesEnseignantOutput"/>
+    </wsdl:operation>
+    <wsdl:operation name="ListerToutesNotes">
+      <wsdl:input message="tns:ListerToutesNotesInput"/>
+      <wsdl:output message="tns:ListerToutesNotesOutput"/>
+    </wsdl:operation>
+    <wsdl:operation name="ObtenirMoyenneEtudiant">
+      <wsdl:input message="tns:ObtenirMoyenneEtudiantInput"/>
+      <wsdl:output message="tns:ObtenirMoyenneEtudiantOutput"/>
+    </wsdl:operation>
+    <wsdl:operation name="ListerMoyennesGenerales">
+      <wsdl:input message="tns:ListerMoyennesGeneralesInput"/>
+      <wsdl:output message="tns:ListerMoyennesGeneralesOutput"/>
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="GestionEtudiantsSoap12Binding" type="tns:GestionEtudiantsSoapPortType">
+    <soap12:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="SeConnecter">
+      <soap12:operation soapAction="urn:gestion-etudiants:soa:v1/SeConnecter" style="document"/>
+      <wsdl:input><soap12:body use="literal"/></wsdl:input>
+      <wsdl:output><soap12:body use="literal"/></wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SeDeconnecter">
+      <soap12:operation soapAction="urn:gestion-etudiants:soa:v1/SeDeconnecter" style="document"/>
+      <wsdl:input><soap12:body use="literal"/></wsdl:input>
+      <wsdl:output><soap12:body use="literal"/></wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="InscrireEtudiant">
+      <soap12:operation soapAction="urn:gestion-etudiants:soa:v1/InscrireEtudiant" style="document"/>
+      <wsdl:input><soap12:body use="literal"/></wsdl:input>
+      <wsdl:output><soap12:body use="literal"/></wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ListerFilieres">
+      <soap12:operation soapAction="urn:gestion-etudiants:soa:v1/ListerFilieres" style="document"/>
+      <wsdl:input><soap12:body use="literal"/></wsdl:input>
+      <wsdl:output><soap12:body use="literal"/></wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AjouterFiliere">
+      <soap12:operation soapAction="urn:gestion-etudiants:soa:v1/AjouterFiliere" style="document"/>
+      <wsdl:input><soap12:body use="literal"/></wsdl:input>
+      <wsdl:output><soap12:body use="literal"/></wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SupprimerFiliere">
+      <soap12:operation soapAction="urn:gestion-etudiants:soa:v1/SupprimerFiliere" style="document"/>
+      <wsdl:input><soap12:body use="literal"/></wsdl:input>
+      <wsdl:output><soap12:body use="literal"/></wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ListerEtudiants">
+      <soap12:operation soapAction="urn:gestion-etudiants:soa:v1/ListerEtudiants" style="document"/>
+      <wsdl:input><soap12:body use="literal"/></wsdl:input>
+      <wsdl:output><soap12:body use="literal"/></wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="RechercherEtudiant">
+      <soap12:operation soapAction="urn:gestion-etudiants:soa:v1/RechercherEtudiant" style="document"/>
+      <wsdl:input><soap12:body use="literal"/></wsdl:input>
+      <wsdl:output><soap12:body use="literal"/></wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AjouterEtudiant">
+      <soap12:operation soapAction="urn:gestion-etudiants:soa:v1/AjouterEtudiant" style="document"/>
+      <wsdl:input><soap12:body use="literal"/></wsdl:input>
+      <wsdl:output><soap12:body use="literal"/></wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ModifierEtudiant">
+      <soap12:operation soapAction="urn:gestion-etudiants:soa:v1/ModifierEtudiant" style="document"/>
+      <wsdl:input><soap12:body use="literal"/></wsdl:input>
+      <wsdl:output><soap12:body use="literal"/></wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SupprimerEtudiant">
+      <soap12:operation soapAction="urn:gestion-etudiants:soa:v1/SupprimerEtudiant" style="document"/>
+      <wsdl:input><soap12:body use="literal"/></wsdl:input>
+      <wsdl:output><soap12:body use="literal"/></wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ListerEnseignants">
+      <soap12:operation soapAction="urn:gestion-etudiants:soa:v1/ListerEnseignants" style="document"/>
+      <wsdl:input><soap12:body use="literal"/></wsdl:input>
+      <wsdl:output><soap12:body use="literal"/></wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="RechercherEnseignant">
+      <soap12:operation soapAction="urn:gestion-etudiants:soa:v1/RechercherEnseignant" style="document"/>
+      <wsdl:input><soap12:body use="literal"/></wsdl:input>
+      <wsdl:output><soap12:body use="literal"/></wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AjouterEnseignant">
+      <soap12:operation soapAction="urn:gestion-etudiants:soa:v1/AjouterEnseignant" style="document"/>
+      <wsdl:input><soap12:body use="literal"/></wsdl:input>
+      <wsdl:output><soap12:body use="literal"/></wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ModifierEnseignant">
+      <soap12:operation soapAction="urn:gestion-etudiants:soa:v1/ModifierEnseignant" style="document"/>
+      <wsdl:input><soap12:body use="literal"/></wsdl:input>
+      <wsdl:output><soap12:body use="literal"/></wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SupprimerEnseignant">
+      <soap12:operation soapAction="urn:gestion-etudiants:soa:v1/SupprimerEnseignant" style="document"/>
+      <wsdl:input><soap12:body use="literal"/></wsdl:input>
+      <wsdl:output><soap12:body use="literal"/></wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ListerMatieres">
+      <soap12:operation soapAction="urn:gestion-etudiants:soa:v1/ListerMatieres" style="document"/>
+      <wsdl:input><soap12:body use="literal"/></wsdl:input>
+      <wsdl:output><soap12:body use="literal"/></wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="RechercherMatiere">
+      <soap12:operation soapAction="urn:gestion-etudiants:soa:v1/RechercherMatiere" style="document"/>
+      <wsdl:input><soap12:body use="literal"/></wsdl:input>
+      <wsdl:output><soap12:body use="literal"/></wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AjouterMatiere">
+      <soap12:operation soapAction="urn:gestion-etudiants:soa:v1/AjouterMatiere" style="document"/>
+      <wsdl:input><soap12:body use="literal"/></wsdl:input>
+      <wsdl:output><soap12:body use="literal"/></wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ModifierMatiere">
+      <soap12:operation soapAction="urn:gestion-etudiants:soa:v1/ModifierMatiere" style="document"/>
+      <wsdl:input><soap12:body use="literal"/></wsdl:input>
+      <wsdl:output><soap12:body use="literal"/></wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SupprimerMatiere">
+      <soap12:operation soapAction="urn:gestion-etudiants:soa:v1/SupprimerMatiere" style="document"/>
+      <wsdl:input><soap12:body use="literal"/></wsdl:input>
+      <wsdl:output><soap12:body use="literal"/></wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ListerNotesEtudiant">
+      <soap12:operation soapAction="urn:gestion-etudiants:soa:v1/ListerNotesEtudiant" style="document"/>
+      <wsdl:input><soap12:body use="literal"/></wsdl:input>
+      <wsdl:output><soap12:body use="literal"/></wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AjouterNote">
+      <soap12:operation soapAction="urn:gestion-etudiants:soa:v1/AjouterNote" style="document"/>
+      <wsdl:input><soap12:body use="literal"/></wsdl:input>
+      <wsdl:output><soap12:body use="literal"/></wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ModifierNote">
+      <soap12:operation soapAction="urn:gestion-etudiants:soa:v1/ModifierNote" style="document"/>
+      <wsdl:input><soap12:body use="literal"/></wsdl:input>
+      <wsdl:output><soap12:body use="literal"/></wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SupprimerNote">
+      <soap12:operation soapAction="urn:gestion-etudiants:soa:v1/SupprimerNote" style="document"/>
+      <wsdl:input><soap12:body use="literal"/></wsdl:input>
+      <wsdl:output><soap12:body use="literal"/></wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ListerNotesEnseignant">
+      <soap12:operation soapAction="urn:gestion-etudiants:soa:v1/ListerNotesEnseignant" style="document"/>
+      <wsdl:input><soap12:body use="literal"/></wsdl:input>
+      <wsdl:output><soap12:body use="literal"/></wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ListerToutesNotes">
+      <soap12:operation soapAction="urn:gestion-etudiants:soa:v1/ListerToutesNotes" style="document"/>
+      <wsdl:input><soap12:body use="literal"/></wsdl:input>
+      <wsdl:output><soap12:body use="literal"/></wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ObtenirMoyenneEtudiant">
+      <soap12:operation soapAction="urn:gestion-etudiants:soa:v1/ObtenirMoyenneEtudiant" style="document"/>
+      <wsdl:input><soap12:body use="literal"/></wsdl:input>
+      <wsdl:output><soap12:body use="literal"/></wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ListerMoyennesGenerales">
+      <soap12:operation soapAction="urn:gestion-etudiants:soa:v1/ListerMoyennesGenerales" style="document"/>
+      <wsdl:input><soap12:body use="literal"/></wsdl:input>
+      <wsdl:output><soap12:body use="literal"/></wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="GestionEtudiantsService">
+    <wsdl:port name="GestionEtudiantsSoapPort" binding="tns:GestionEtudiantsSoap12Binding">
+      <soap12:address location="http://localhost:3000/soap"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>
